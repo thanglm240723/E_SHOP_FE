@@ -1,0 +1,57 @@
+import { Link } from 'react-router-dom';
+
+export const Footer = () => (
+    <footer className="bg-green-900 text-green-100 mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+                {/* Brand */}
+                <div className="md:col-span-2">
+                    <div className="flex items-center gap-2.5 mb-4">
+                        <div className="w-9 h-9 bg-green-500 rounded-xl flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" className="w-5 h-5 text-white fill-current">
+                                <path d="M12 2C10 5 8 6 8 10c0 2.5 1.5 4.5 4 5.5V22h0V15.5c2.5-1 4-3 4-5.5 0-4-2-5-4-8z" />
+                            </svg>
+                        </div>
+                        <span className="font-bold text-xl text-white" style={{ fontFamily: 'Georgia, serif' }}>SoiTrend</span>
+                    </div>
+                    <p className="text-green-300 text-sm leading-relaxed max-w-sm">
+                        Thời trang từ sợi tre tự nhiên — Bamboo fashion for a sustainable future.
+                        Mỗi sản phẩm là một cam kết với môi trường xanh.
+                    </p>
+                    <div className="flex gap-3 mt-5">
+                        {['fb', 'ig', 'tw'].map(s => (
+                            <a key={s} href="#" className="w-9 h-9 bg-green-800 hover:bg-green-600 rounded-lg flex items-center justify-center transition-colors text-xs font-bold uppercase">
+                                {s}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Links */}
+                <div>
+                    <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Khám phá</h4>
+                    <ul className="space-y-2.5">
+                        {[['/', 'Trang chủ'], ['/products', 'Sản phẩm'], ['/order-tracking', 'Tra cứu đơn hàng']].map(([to, label]) => (
+                            <li key={to}><Link to={to} className="text-green-300 hover:text-white text-sm transition-colors">{label}</Link></li>
+                        ))}
+                    </ul>
+                </div>
+
+                {/* Contact */}
+                <div>
+                    <h4 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">Liên hệ</h4>
+                    <ul className="space-y-2.5 text-green-300 text-sm">
+                        <li>📧 hello@soitrend.vn</li>
+                        <li>📞 0901 234 567</li>
+                        <li>📍 Hà Nội, Việt Nam</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div className="border-t border-green-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-green-400">
+                <span>© 2024 SoiTrend. All rights reserved.</span>
+                <span>🌿 Made with love for the planet</span>
+            </div>
+        </div>
+    </footer>
+);
